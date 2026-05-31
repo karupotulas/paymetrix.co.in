@@ -1,0 +1,228 @@
+/* ============================================================
+   PAYMETRIX Design System
+   Version: 1.0.0
+   Description: CSS Custom Properties, reset, base typography
+   ============================================================ */
+
+/* === FONT FACE (system font fallback — replace with self-hosted Inter when available) === */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Inter Regular'), local('Inter-Regular');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: local('Inter Medium'), local('Inter-Medium');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: local('Inter SemiBold'), local('Inter-SemiBold');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Inter Bold'), local('Inter-Bold');
+}
+
+/* === CSS CUSTOM PROPERTIES === */
+:root {
+  /* PRIMARY */
+  --color-primary:         #1a56db;
+  --color-primary-light:   #3b82f6;
+  --color-primary-dark:    #1e3a5f;
+
+  /* ACCENT */
+  --color-accent:          #f97316;
+  --color-accent-light:    #fb923c;
+  --color-accent-dark:     #c2410c;
+
+  /* GRADIENTS */
+  --gradient-brand:        linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  --gradient-hero:         linear-gradient(160deg, #1e3a5f 0%, #1a56db 50%, #f97316 100%);
+  --gradient-hero-overlay: linear-gradient(180deg, rgba(15, 23, 42, 0.7) 0%, rgba(26, 86, 219, 0.5) 100%);
+
+  /* NEUTRALS */
+  --color-bg-primary:      #ffffff;
+  --color-bg-secondary:    #f8fafc;
+  --color-bg-dark:         #0f172a;
+  --color-surface:         #ffffff;
+  --color-surface-dark:    #1e293b;
+  --color-border:          #e2e8f0;
+  --color-border-dark:     #334155;
+
+  /* TEXT */
+  --color-text-primary:    #1e293b;
+  --color-text-secondary:  #475569;
+  --color-text-on-dark:    #f8fafc;
+  --color-text-muted:      #94a3b8;
+
+  /* FEEDBACK */
+  --color-success:         #10b981;
+  --color-warning:         #f59e0b;
+  --color-error:           #ef4444;
+
+  /* SPACING */
+  --space-xs:   0.25rem;
+  --space-sm:   0.5rem;
+  --space-md:   1rem;
+  --space-lg:   1.5rem;
+  --space-xl:   2rem;
+  --space-2xl:  3rem;
+  --space-3xl:  4rem;
+  --space-4xl:  6rem;
+
+  /* TYPOGRAPHY */
+  --font-family:       'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-size-xs:      0.75rem;
+  --font-size-sm:      0.875rem;
+  --font-size-base:    1rem;
+  --font-size-lg:      1.125rem;
+  --font-size-xl:      1.25rem;
+  --font-size-2xl:     1.5rem;
+  --font-size-3xl:     1.875rem;
+  --font-size-4xl:     2.25rem;
+  --font-size-5xl:     3rem;
+  --line-height-tight: 1.2;
+  --line-height-base:  1.6;
+  --line-height-loose: 1.8;
+
+  /* BORDER RADIUS */
+  --radius-sm:   0.25rem;
+  --radius-md:   0.5rem;
+  --radius-lg:   0.75rem;
+  --radius-xl:   1rem;
+  --radius-2xl:  1.5rem;
+  --radius-full: 9999px;
+
+  /* SHADOWS */
+  --shadow-sm:   0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md:   0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg:   0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-xl:   0 20px 25px rgba(0, 0, 0, 0.15);
+
+  /* TRANSITIONS */
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+  --transition-slow:   400ms ease;
+}
+
+/* === DARK THEME OVERRIDE === */
+.theme-dark {
+  --color-bg-primary:      #0f172a;
+  --color-bg-secondary:    #1e293b;
+  --color-surface:         #1e293b;
+  --color-border:          #334155;
+  --color-text-primary:    #f8fafc;
+  --color-text-secondary:  #94a3b8;
+}
+
+/* === CSS RESET === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-light);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* === BASE TYPOGRAPHY === */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: var(--line-height-tight);
+  color: var(--color-text-primary);
+}
+
+h1 { font-size: var(--font-size-5xl); }
+h2 { font-size: var(--font-size-4xl); }
+h3 { font-size: var(--font-size-3xl); }
+h4 { font-size: var(--font-size-2xl); }
+h5 { font-size: var(--font-size-xl); }
+h6 { font-size: var(--font-size-lg); }
+
+p {
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-base);
+  margin-bottom: var(--space-md);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* === SCROLL ANIMATION BASE === */
+.pm-animate {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.pm-animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays for grid children */
+.pm-animate-delay-1 { transition-delay: 100ms; }
+.pm-animate-delay-2 { transition-delay: 200ms; }
+.pm-animate-delay-3 { transition-delay: 300ms; }
+.pm-animate-delay-4 { transition-delay: 400ms; }
+.pm-animate-delay-5 { transition-delay: 500ms; }
